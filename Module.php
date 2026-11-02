@@ -137,6 +137,7 @@ class Module extends AbstractModule
         $services = $this->getServiceLocator();
 
         $this->checkSecurity();
+        $this->checkSecurityCompatibility();
 
         $settings = $services->get('Omeka\Settings');
         $defaultSettings = $this->getModuleConfig('config');
@@ -308,6 +309,29 @@ class Module extends AbstractModule
                 'For security, when using automatic registration (JIT), it is recommended to set the default role to "Guest" and to update the role of the user manually after the first connection. Another possibility is to filter the user by role earlier via the config of the IdP. JIT was disabled.' // @translate
             );
             $messenger->addWarning($message);
+        }
+    }
+
+    /**
+     * Warn about security requirements that common IdPs do not support.
+     *
+     * The settings are not updated: the admin may have specific needs.
+     */
+    protected function checkSecurityCompatibility(): void
+    {
+        $services = $this->getServiceLocator();
+        $security = $services->get('Omeka\Settings')->get('singlesignon_sp_security') ?: [];
+        $messenger = $services->get('ControllerPluginManager')->get('messenger');
+
+        if (in_array('wantNameIdEncrypted', $security)) {
+            $messenger->addWarning(new PsrMessage(
+                'The requirement for IdP "Encrypt Name ID" replaces the format of the name id by "encrypted" in the requests, that many IdPs refuse, for example Microsoft Entra (error AADSTS750161).' // @translate
+            ));
+        }
+        if (in_array('wantMessagesSigned', $security) && in_array('wantAssertionsSigned', $security)) {
+            $messenger->addWarning(new PsrMessage(
+                'The requirements for IdP "Sign response" and "Sign assertions" are both enabled, but most IdPs sign only one of them, for example Renater signs the response and Microsoft Entra or Google the assertion. Anyway, a response without any signature is always rejected.' // @translate
+            ));
         }
     }
 

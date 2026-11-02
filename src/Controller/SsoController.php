@@ -17,6 +17,7 @@ use OneLogin\Saml2\Error as SamlError;
 use OneLogin\Saml2\Settings as SamlSettings;
 use RobRichards\XMLSecLibs\XMLSecurityKey;
 use SimpleXMLElement;
+use SingleSignOn\Stdlib\IdpKey;
 
 class SsoController extends AbstractActionController
 {
@@ -676,25 +677,20 @@ class SsoController extends AbstractActionController
             return $idps[$idpName]['entity_id'];
         }
 
-        // Flat array to map idp id / idp name.
-        $idpNames = array_column($idps, 'entity_short_id', 'entity_id');
-        $idpEntityId = array_search($idpName, $idpNames);
+        // Map idp id / unique short key, used in urls.
+        $idpEntityId = array_search($idpName, IdpKey::map($idps), true);
         if ($idpEntityId) {
             return $idpEntityId;
         }
 
-        // Is it still usefull?
-        // Flat array to map idp id / idp host.
-        $idpHosts = array_column($idps, 'host', 'entity_id');
-        $idpEntityId = array_search($idpName, $idpHosts);
-        if ($idpEntityId) {
-            return $idpEntityId;
-        }
-
-        $idpUrls = array_column($idps, 'metadata_url', 'entity_id');
-        $idpEntityId = array_search($idpName, $idpUrls);
-        if ($idpEntityId) {
-            return $idpEntityId;
+        // Map idp id / idp host or metadata url, only when there is a single
+        // idp, else the idp would be the first one, for example for multiple
+        // tenants of Google Workspace.
+        foreach (['host', 'metadata_url'] as $column) {
+            $idpEntityIds = array_keys(array_column($idps, $column, 'entity_id'), $idpName, true);
+            if (count($idpEntityIds) === 1) {
+                return reset($idpEntityIds);
+            }
         }
 
         // Probably an invalid idp.

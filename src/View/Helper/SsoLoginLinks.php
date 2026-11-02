@@ -48,6 +48,15 @@ class SsoLoginLinks extends AbstractHelper
                 }
             }
             unset($idp);
+
+            // The short id is used in the url to log in, so it must be unique,
+            // for example for multiple tenants of Google Workspace.
+            $idpKeys = \SingleSignOn\Stdlib\IdpKey::map($options['idps']);
+            foreach ($options['idps'] as &$idp) {
+                $idp['entity_short_id'] = $idpKeys[$idp['entity_id']] ?? $idp['entity_short_id'];
+                $idp['idp_entity_short_id'] = $idp['entity_short_id'];
+            }
+            unset($idp);
         }
 
         // Use a button for manual config or select for a federation.

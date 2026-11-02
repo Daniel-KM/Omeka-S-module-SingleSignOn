@@ -108,7 +108,10 @@ return [
 
             // Default options: see vendor/onelogin/php-saml/advanced_settings_example.php
             // In default options of library Saml, everything is false except "wantNameId".
-            // Here, everything is true by default for security.
+            // Here, the SP signs its messages and the requirements are the ones
+            // supported by all common IdPs (Renater, Shibboleth, Entra, Google,
+            // ADFS…). Anyway, the library always rejects a response without any
+            // signature of the response or of the assertion.
             'singlesignon_sp_security' => [
                 // Signatures and encryptions of the SP.
                 // This option may be an array with specific certificates.
@@ -116,13 +119,15 @@ return [
                 'authnRequestsSigned',
                 'logoutRequestSigned',
                 'logoutResponseSigned',
-                'nameIdEncrypted',
+                // 'nameIdEncrypted',
                 // Signatures and encryptions required by the SP.
-                'wantMessagesSigned',
-                'wantAssertionsSigned',
-                'wantAssertionsEncrypted',
+                // Renater signs the response, Entra and Google the assertion.
+                // 'wantMessagesSigned',
+                // 'wantAssertionsSigned',
+                // 'wantAssertionsEncrypted',
                 'wantNameId',
-                'wantNameIdEncrypted',
+                // Entra refuses the name id format "encrypted" set with it.
+                // 'wantNameIdEncrypted',
                 // Compatibility with Microsoft ADFS.
                 // 'lowercaseUrlencoding',
             ],

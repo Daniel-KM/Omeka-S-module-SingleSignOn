@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-07 10:24+0200\n"
+"POT-Creation-Date: 2026-11-02 00:00+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,12 +17,12 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: data/scripts/upgrade.php:39 Module.php:81
+#: data/scripts/upgrade.php:40 Module.php:81
 #, php-format
 msgid "The module %1$s should be upgraded to version %2$s or later."
 msgstr ""
 
-#: data/scripts/upgrade.php:43
+#: data/scripts/upgrade.php:44
 msgid "Missing requirement. Unable to upgrade."
 msgstr ""
 
@@ -31,17 +31,17 @@ msgstr ""
 msgid "The module %1$s requires PHP %2$s or higher."
 msgstr ""
 
-#: Module.php:195
+#: Module.php:197
 msgid ""
 "When the metadata url of an IdP is set, its form will be automatically "
 "filled and updated each day."
 msgstr ""
 
-#: Module.php:198
+#: Module.php:200
 msgid "Warning: some IdPs hide the name, so you may fill it yourself."
 msgstr ""
 
-#: Module.php:200
+#: Module.php:202
 msgid "Furthermore, IdP keys still need to be mapped, at least for name."
 msgstr ""
 
@@ -49,7 +49,7 @@ msgstr ""
 msgid "Idp {index}"
 msgstr ""
 
-#: src/View/Helper/SsoLoginLinks.php:62
+#: src/View/Helper/SsoLoginLinks.php:71
 msgid "Login with your identity provider"
 msgstr ""
 
@@ -84,130 +84,130 @@ msgstr ""
 msgid "Update your password via your identity provider."
 msgstr ""
 
-#: data/scripts/upgrade.php:75
+#: data/scripts/upgrade.php:76
 msgid "It is now possible to manage multiple IdPs."
 msgstr ""
 
-#: data/scripts/upgrade.php:82
+#: data/scripts/upgrade.php:83
 msgid ""
 "It is now possible to config and update IdPs automatically with IdP metadata "
 "url."
 msgstr ""
 
-#: data/scripts/upgrade.php:89
+#: data/scripts/upgrade.php:90
 msgid "It is now possible to map IdP and Omeka roles and settings."
 msgstr ""
 
-#: data/scripts/upgrade.php:104
+#: data/scripts/upgrade.php:105
 msgid ""
 "It is now possible to set an IdP manually. Warning: the certificate of IdP "
 "set manually will not be updated automatically."
 msgstr ""
 
-#: data/scripts/upgrade.php:111
+#: data/scripts/upgrade.php:112
 msgid "It is now possible to force login via SSO, so to disallow local login."
 msgstr ""
 
-#: data/scripts/upgrade.php:116
+#: data/scripts/upgrade.php:117
 msgid "It is now possible to define a default role."
 msgstr ""
 
-#: data/scripts/upgrade.php:191
+#: data/scripts/upgrade.php:192
 msgid ""
 "The settings \"heading\" was removed from block Sso login links. New blocks "
 "\"Heading\" or \"Html\" were prepended to all blocks that had a filled "
 "heading. You may check pages for styles: {json}"
 msgstr ""
 
-#: data/scripts/upgrade.php:201
+#: data/scripts/upgrade.php:202
 msgid ""
 "The setting \"template\" was moved to the new block layout settings "
 "available since Omeka S v4.1. You may check pages for styles: {json}"
 msgstr ""
 
-#: data/scripts/upgrade.php:208
+#: data/scripts/upgrade.php:209
 msgid ""
 "The template files for the block Sso login links should be moved from \"view/"
 "common/block-layout\" to \"view/common/block-template\" in your themes. You "
 "may check your themes for pages: {json}"
 msgstr ""
 
-#: data/scripts/upgrade.php:216
+#: data/scripts/upgrade.php:217
 msgid ""
 "It is now possible to define a federation of idps like Renater instead of "
 "individual idps."
 msgstr ""
 
-#: data/scripts/upgrade.php:249
+#: data/scripts/upgrade.php:250
 msgid ""
 "It is now possible to define a specific entity id (default is the url of the "
 "site)."
 msgstr ""
 
-#: data/scripts/upgrade.php:254
+#: data/scripts/upgrade.php:255
 msgid "It is now possible to create the x509 certificate of the SP."
 msgstr ""
 
-#: data/scripts/upgrade.php:259
+#: data/scripts/upgrade.php:260
 msgid "It is now possible to manage IdPs with a urn as entity id."
 msgstr ""
 
-#: data/scripts/upgrade.php:264
+#: data/scripts/upgrade.php:265
 msgid ""
 "A new option allows to replace the host domain used by Omeka as internal SP "
 "server with the host name used in public."
 msgstr ""
 
-#: data/scripts/upgrade.php:269
+#: data/scripts/upgrade.php:270
 msgid "A new option allows to set the page to redirect after login."
 msgstr ""
 
-#: data/scripts/upgrade.php:274
+#: data/scripts/upgrade.php:275
 msgid "A new option allows to set groups for new users (module Group)."
 msgstr ""
 
-#: data/scripts/upgrade.php:308
+#: data/scripts/upgrade.php:309
 msgid ""
 "A new option allows to store the certificate used to encrypt process, not "
 "only to sign in."
 msgstr ""
 
-#: data/scripts/upgrade.php:325
+#: data/scripts/upgrade.php:326
 msgid ""
 "Multiple signing and encryption certificates are now managed. The "
 "compatibility with Shibboleth was improved. For Shibboleth, you may need to "
 "set an encryption certificate for the sp."
 msgstr ""
 
-#: data/scripts/upgrade.php:330
+#: data/scripts/upgrade.php:331
 msgid ""
 "To upgrade the config, you must go to the {link}config form{link_end} and "
 "submit it manually."
 msgstr ""
 
-#: data/scripts/upgrade.php:342
+#: data/scripts/upgrade.php:343
 msgid "A new option allows to update settings from idp attributes on login."
 msgstr ""
 
-#: data/scripts/upgrade.php:377
+#: data/scripts/upgrade.php:378
 msgid ""
 "A new option allows to config a specific idp and to use the federation "
 "certificates of it."
 msgstr ""
 
-#: data/scripts/upgrade.php:397
+#: data/scripts/upgrade.php:398
 msgid ""
 "A new option allows to improve the security measures. You should go to the "
 "{link}config form{link_end} to confirm them."
 msgstr ""
 
-#: Module.php:298
+#: Module.php:300
 msgid ""
 "For security, the default role cannot be an admin one. The default role was "
 "set to {role}."
 msgstr ""
 
-#: Module.php:308
+#: Module.php:310
 msgid ""
 "For security, when using automatic registration (JIT), it is recommended to "
 "set the default role to \"Guest\" and to update the role of the user "
@@ -215,111 +215,132 @@ msgid ""
 "user by role earlier via the config of the IdP. JIT was disabled."
 msgstr ""
 
-#: Module.php:459
+#: Module.php:329
+msgid ""
+"The requirement for IdP \"Encrypt Name ID\" replaces the format of the name "
+"id by \"encrypted\" in the requests, that many IdPs refuse, for example "
+"Microsoft Entra (error AADSTS750161)."
+msgstr ""
+
+#: Module.php:334
+msgid ""
+"The requirements for IdP \"Sign response\" and \"Sign assertions\" are both "
+"enabled, but most IdPs sign only one of them, for example Renater signs the "
+"response and Microsoft Entra or Google the assertion. Anyway, a response "
+"without any signature is always rejected."
+msgstr ""
+
+#: Module.php:361
+msgid ""
+"Urls of the SP to set in the IdP \"{idp}\": assertion consumer service {acs} "
+"and single logout service {sls}."
+msgstr ""
+
+#: Module.php:516
 msgid ""
 "A federation is specified and a list of idps too. The idps defined manually "
 "overwrite the federation ones with the same name."
 msgstr ""
 
-#: Module.php:520
+#: Module.php:578
 msgid "An IdP does not have url and no id and is not valid."
 msgstr ""
 
-#: Module.php:538
+#: Module.php:596
 msgid ""
 "The idp \"{url}\" was manually filled and is not checked neither updated."
 msgstr ""
 
-#: Module.php:559
+#: Module.php:617
 msgid ""
 "The option to use metadata from federation for IdP \"{url}\" is set, but "
 "there is no such data."
 msgstr ""
 
-#: Module.php:570
+#: Module.php:628
 msgid "The metadata for IdP \"{url}\" could not be retrieved: {error}"
 msgstr ""
 
-#: Module.php:597
+#: Module.php:655
 msgid ""
 "The metadata for IdP \"{url}\" could not be retrieved. Previous config was "
 "kept."
 msgstr ""
 
-#: Module.php:611
+#: Module.php:669
 msgid "The idp \"{url}\" seems to be invalid and has no id."
 msgstr ""
 
-#: Module.php:690
+#: Module.php:748
 msgid ""
 "A path is set for the certificate ({use}), but it does not contain a "
 "directory \"certs\" with files \"sp.crt\" and \"sp.key\"."
 msgstr ""
 
-#: Module.php:700
+#: Module.php:758
 msgid "The SP public certificate is set, but not the private key ({use})."
 msgstr ""
 
-#: Module.php:706
+#: Module.php:764
 msgid "The SP private key is set, but not the public certificate ({use})."
 msgstr ""
 
-#: Module.php:714
+#: Module.php:772
 msgid ""
 "You cannot set a path to the certificate ({use}) and provide them in fields "
 "at the same time."
 msgstr ""
 
-#: Module.php:724
+#: Module.php:782
 msgid ""
 "The certificate ({use}) cannot be created when fields \"certificate path\", "
 "\"x509 certificate\", or \"x509 private key\" are filled."
 msgstr ""
 
-#: Module.php:734
+#: Module.php:792
 msgid "The x509 certificate ({use}) was created successfully."
 msgstr ""
 
-#: Module.php:741
+#: Module.php:799
 msgid ""
 "An error occurred during creation of the x509 certificate ({use}): {msg}"
 msgstr ""
 
-#: Module.php:765
+#: Module.php:823
 msgid "The SP public certificate ({use}) is not valid."
 msgstr ""
 
-#: Module.php:774
+#: Module.php:832
 msgid "The SP private key ({use}) is not valid."
 msgstr ""
 
-#: Module.php:790
+#: Module.php:848
 msgid "Unable to encrypt message with SP public certificate ({use})."
 msgstr ""
 
-#: Module.php:799
+#: Module.php:857
 msgid "Unable to decrypt message with SP private key ({use})."
 msgstr ""
 
-#: Module.php:808
+#: Module.php:866
 msgid ""
 "An issue occurred during decryption with SP private key ({use}). It may not "
 "the good one."
 msgstr ""
 
-#: Module.php:816
+#: Module.php:874
 msgid "No issue found on SP public certificate and private key ({use})."
 msgstr ""
 
-#: Module.php:856
+#: Module.php:914
 msgid "The IdP public certificate of \"{url}\" is not valid."
 msgstr ""
 
-#: Module.php:868
+#: Module.php:926
 msgid "Unable to encrypt message with IdP public certificate of \"{url}\"."
 msgstr ""
 
-#: Module.php:876
+#: Module.php:934
 msgid "No issue found on IdP public certificate of \"{url}\"."
 msgstr ""
 
@@ -688,19 +709,32 @@ msgstr ""
 msgid "Skip update of the entity id (fix possible issue with reverse proxies)"
 msgstr ""
 
+#: src/Form/IdpFieldset.php:65
+msgid ""
+"Use specific urls of the SP for this IdP (assertion consumer and logout "
+"services)"
+msgstr ""
+
 #: src/Form/IdpFieldset.php:66
+msgid ""
+"For an IdP that requires a specific url for each SP, for example a tenant of "
+"Google Workspace. The urls to set in the IdP are listed on this page after "
+"saving."
+msgstr ""
+
+#: src/Form/IdpFieldset.php:78
 msgid "IdP metadata url (allow to get and update settings automatically)"
 msgstr ""
 
-#: src/Form/IdpFieldset.php:67
+#: src/Form/IdpFieldset.php:79
 msgid "For Shibboleth, it may be \"https://idp.example.org/idp/shibboleth\"."
 msgstr ""
 
-#: src/Form/IdpFieldset.php:81
+#: src/Form/IdpFieldset.php:93
 msgid "IdP Entity Id"
 msgstr ""
 
-#: src/Form/IdpFieldset.php:82
+#: src/Form/IdpFieldset.php:94
 msgid ""
 "Generally, the id is the same than the url of the idp. This is the attribute "
 "`entityID` of xml element `<md:EntityDescriptor>`, for example \"https://"
@@ -708,49 +742,49 @@ msgid ""
 "\"idp.example.org\" too."
 msgstr ""
 
-#: src/Form/IdpFieldset.php:94
+#: src/Form/IdpFieldset.php:106
 msgid "IdP name"
 msgstr ""
 
-#: src/Form/IdpFieldset.php:105
+#: src/Form/IdpFieldset.php:117
 msgid "Url of the IdP single sign-on (SSO) service endpoint"
 msgstr ""
 
-#: src/Form/IdpFieldset.php:106
+#: src/Form/IdpFieldset.php:118
 msgid ""
 "Full url set in attribute `Location` of xml element `<SingleSignOnService "
 "Binding=\"urn:oasis:names:tc:SAML:2.0:bindings:HTTP-Redirect\">`, for "
 "example \"https://idp.example.org/idp/profile/SAML2/Redirect/SSO\"."
 msgstr ""
 
-#: src/Form/IdpFieldset.php:116
+#: src/Form/IdpFieldset.php:128
 msgid "Url of the IdP single log out (SLO) service endpoint"
 msgstr ""
 
-#: src/Form/IdpFieldset.php:117
+#: src/Form/IdpFieldset.php:129
 msgid ""
 "Full url set in attribute `Location` of xml element `<SingleLogoutService "
 "Binding=\"urn:oasis:names:tc:SAML:2.0:bindings:HTTP-Redirect\">`, for "
 "example \"https://idp.example.org/idp/profile/SAML2/Redirect/SLO\"."
 msgstr ""
 
-#: src/Form/IdpFieldset.php:127
+#: src/Form/IdpFieldset.php:139
 msgid "Public X.509 certificate of the IdP (first, signing)"
 msgstr ""
 
-#: src/Form/IdpFieldset.php:128 src/Form/IdpFieldset.php:140
+#: src/Form/IdpFieldset.php:140 src/Form/IdpFieldset.php:152
 msgid "If not set, it will be fetched from the IdP url, if available."
 msgstr ""
 
-#: src/Form/IdpFieldset.php:139
+#: src/Form/IdpFieldset.php:151
 msgid "Public X.509 certificate of the IdP (first, encryption)"
 msgstr ""
 
-#: src/Form/IdpFieldset.php:154
+#: src/Form/IdpFieldset.php:166
 msgid "Attributes map between IdP and Omeka"
 msgstr ""
 
-#: src/Form/IdpFieldset.php:155
+#: src/Form/IdpFieldset.php:167
 msgid ""
 "Format: IdP attribute = Omeka key or user setting. IdP keys can be the "
 "canonical or friendly ones. Managed Omeka keys are \"email\", \"name\" and "
@@ -758,109 +792,109 @@ msgid ""
 "\"userprofile_yyy\", are stored in user settings."
 msgstr ""
 
-#: src/Form/IdpFieldset.php:176
+#: src/Form/IdpFieldset.php:188
 msgid "Roles map between IdP and Omeka"
 msgstr ""
 
-#: src/Form/IdpFieldset.php:177
+#: src/Form/IdpFieldset.php:189
 msgid ""
 "Format: IdP role = Omeka role. It allows to get a more precise role than the "
 "default \"researcher\" or \"guest\". For security, admin roles are disabled: "
 "update the user manually once created."
 msgstr ""
 
-#: src/Form/IdpFieldset.php:194
+#: src/Form/IdpFieldset.php:206
 msgid "Static user settings for new users"
 msgstr ""
 
-#: src/Form/IdpFieldset.php:195
+#: src/Form/IdpFieldset.php:207
 msgid "Format: Omeka user setting key = value."
 msgstr ""
 
-#: src/Form/IdpFieldset.php:214
+#: src/Form/IdpFieldset.php:226
 msgid "Attributes to hide in user account page"
 msgstr ""
 
-#: src/Form/IdpFieldset.php:215
+#: src/Form/IdpFieldset.php:227
 msgid ""
 "Allow to hide some attributes for security or privacy. Separe multiple "
 "attributes with a space."
 msgstr ""
 
-#: src/Form/IdpFieldset.php:241
+#: src/Form/IdpFieldset.php:253
 msgid "Remove this idp"
 msgstr ""
 
-#: src/Form/IdpFieldset.php:259
+#: src/Form/IdpFieldset.php:271
 msgid "Move this idp up"
 msgstr ""
 
-#: src/Form/IdpFieldset.php:277
+#: src/Form/IdpFieldset.php:289
 msgid "Move this idp down"
 msgstr ""
 
-#: src/Controller/SsoController.php:195
+#: src/Controller/SsoController.php:197
 msgid "No IdP with this name: {idp}."
 msgstr ""
 
-#: src/Controller/SsoController.php:205 src/Controller/SsoController.php:289
+#: src/Controller/SsoController.php:207 src/Controller/SsoController.php:292
 msgid "Single sign-on is disabled."
 msgstr ""
 
-#: src/Controller/SsoController.php:281 src/Controller/SsoController.php:564
+#: src/Controller/SsoController.php:284 src/Controller/SsoController.php:568
 #: src/Controller/SsoController.php:793
 msgid "No IdP with this name."
 msgstr ""
 
-#: src/Controller/SsoController.php:303
+#: src/Controller/SsoController.php:306
 msgid "Single sign-on failed: {errors}. {error_last}"
 msgstr ""
 
-#: src/Controller/SsoController.php:311
+#: src/Controller/SsoController.php:314
 msgid "Single sign-on failed: {errors}"
 msgstr ""
 
-#: src/Controller/SsoController.php:338
+#: src/Controller/SsoController.php:341
 msgid "No email provided to log in or register."
 msgstr ""
 
-#: src/Controller/SsoController.php:341
+#: src/Controller/SsoController.php:344
 msgid ""
 "No email provided or mapped. Available canonical attributes for this IdP: "
 "{keys}. Available friendly attributes for this IdP: {keys_2}."
 msgstr ""
 
-#: src/Controller/SsoController.php:421
+#: src/Controller/SsoController.php:424
 msgid "Automatic registering is disabled."
 msgstr ""
 
-#: src/Controller/SsoController.php:428
+#: src/Controller/SsoController.php:431
 msgid ""
 "No name provided or mapped. Available canonical attributes for this IdP: "
 "{keys}. Available friendly attributes for this IdP: {keys_2}."
 msgstr ""
 
-#: src/Controller/SsoController.php:472
+#: src/Controller/SsoController.php:475
 msgid "User \"{email}\" is inactive."
 msgstr ""
 
-#: src/Controller/SsoController.php:527
+#: src/Controller/SsoController.php:530
 msgid "Successfully logged in."
 msgstr ""
 
-#: src/Controller/SsoController.php:597
+#: src/Controller/SsoController.php:601
 msgid "Single logout service failed: {errors}. {error_last}"
 msgstr ""
 
-#: src/Controller/SsoController.php:605
+#: src/Controller/SsoController.php:609
 msgid "Single logout service failed: {errors}"
 msgstr ""
 
-#: src/Controller/SsoController.php:618
+#: src/Controller/SsoController.php:622
 msgid "Successfully logged out."
 msgstr ""
 
-#: src/Controller/SsoController.php:659
+#: src/Controller/SsoController.php:663
 msgid ""
 "The IdP \"{idp}\" encrypts the message with the obsolete algorithm RSA-1.5, "
 "refused by default since xmlseclibs 4.0. Ask the IdP to use RSA-OAEP."
@@ -875,27 +909,27 @@ msgstr ""
 msgid "The IdP \"{idp}\" has no valid xml metadata."
 msgstr ""
 
-#: src/Controller/SsoController.php:972
+#: src/Controller/SsoController.php:1019
 msgid "SSO service has an error in configuration: {exception}"
 msgstr ""
 
-#: src/Controller/SsoController.php:980
+#: src/Controller/SsoController.php:1027
 msgid "SSO service is not available. Ask admin to config it."
 msgstr ""
 
-#: src/Controller/SsoController.php:984
+#: src/Controller/SsoController.php:1031
 msgid "SSO service is unavailable."
 msgstr ""
 
-#: src/Controller/SsoController.php:989
+#: src/Controller/SsoController.php:1036
 msgid "SSO service is unavailable. Ask admin to config it."
 msgstr ""
 
-#: src/Controller/SsoController.php:1044
+#: src/Controller/SsoController.php:1091
 msgid "The certificate for the signature is incomplete."
 msgstr ""
 
-#: src/Controller/SsoController.php:1059
+#: src/Controller/SsoController.php:1106
 msgid "The certificate for the encryption is incomplete."
 msgstr ""
 

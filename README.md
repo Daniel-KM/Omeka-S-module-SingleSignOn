@@ -109,10 +109,29 @@ The site (Omeka) is the service provider.
 - Name ID format of the service provider: If the default config (unspecified)
   does not work, try to change  the format of the name to set in element `<md:NameIDFormat>`,
   for example "urn:oasis:names:tc:SAML:1.1:nameid-format:unspecified".
-- Security: by default, the security measures are all enabled. In the case where
-  an IdP does not respect one of the requirements, it is possible to disable it.
+- Security: by default, the SP signs its metadata and its messages, and requires
+  only the requirements supported by all common IdPs. Anyway, a response without
+  any signature of the response or of the assertion is always rejected. Some
+  requirements can be enabled when all the IdPs support them:
+  - "Sign response" and "Sign assertions": most IdPs sign only one of them, so
+    don't enable both.
+  - "Encrypt Name ID": the format of the name id requested to the IdP is then
+    replaced by "encrypted", that many IdPs refuse.
   - [Renater]:
     - Disable the requirement on signing assertions.
+  - Microsoft Entra (Azure AD):
+    - Disable the requirement on encrypting the name id (error AADSTS750161);
+    - Disable the requirement on signing response, unless the option "Sign SAML
+      response and assertion" is set in Entra.
+  - Google Workspace:
+    - Disable the requirement on signing response, unless the option "Signed
+      response" is set in Google.
+    - With multiple tenants, the idps share the same host, so the urls of the
+      module use a key built from the entity id, and the response is matched
+      to the idp by its issuer. When the url of the assertion consumer service
+      set in Google is specific to each tenant, enable the option "Use specific
+      urls of the SP" of the idp: the urls to set in Google are then listed on
+      the config page.
   - [saml2int] (Interoperable SAML 2.0 Web Browser SSO Profile):
     - Disable SP signing of auth request;
     - Enable Require assertions signed by IdP;

@@ -58,6 +58,18 @@ class IdpFieldset extends Fieldset implements InputFilterProviderInterface
                     'required' => false,
                 ],
             ])
+            ->add([
+                'name' => 'sp_urls_specific',
+                'type' => Element\Checkbox::class,
+                'options' => [
+                    'label' => 'Use specific urls of the SP for this IdP (assertion consumer and logout services)', // @translate
+                    'info' => 'For an IdP that requires a specific url for each SP, for example a tenant of Google Workspace. The urls to set in the IdP are listed on this page after saving.', // @translate
+                ],
+                'attributes' => [
+                    'id' => 'sp_urls_specific',
+                    'required' => false,
+                ],
+            ])
 
             ->add([
                 'name' => 'metadata_url',

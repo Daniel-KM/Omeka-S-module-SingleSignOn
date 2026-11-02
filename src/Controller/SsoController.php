@@ -59,6 +59,7 @@ class SsoController extends AbstractActionController
         'metadata_update_mode' => 'auto',
         'metadata_use_federation_data' => false,
         'metadata_keep_entity_id' => false,
+        'sp_urls_specific' => false,
         'metadata_url' => '',
         'entity_id' => '',
         'entity_name' => '',
@@ -758,6 +759,7 @@ class SsoController extends AbstractActionController
                 $idpMeta['metadata_update_mode'] = 'auto';
                 $idpMeta['metadata_use_federation_data'] = !empty($idp['metadata_use_federation_data']);
                 $idpMeta['metadata_keep_entity_id'] = !empty($idp['metadata_keep_entity_id']);
+                $idpMeta['sp_urls_specific'] = !empty($idp['sp_urls_specific']);
                 $idpMeta['entity_name'] = $idpMeta['entity_name'] ?: $idp['entity_name'];
                 $idpMeta['attributes_map'] = $idp['attributes_map'];
                 $idpMeta['roles_map'] = $idp['roles_map'];
@@ -1112,6 +1114,14 @@ class SsoController extends AbstractActionController
             ? $this->idpData($idpEntityId, true)
             : $this->providerData;
 
+        // Specific urls of the sp for an idp that requires them, for example
+        // a tenant of Google Workspace.
+        $spPath = '';
+        if ($idpEntityId && !empty($idp['sp_urls_specific'])) {
+            $idpKey = IdpKey::map($settings->get('singlesignon_idps', []))[$idp['entity_id']] ?? '';
+            $spPath = $idpKey === '' ? '' : '/' . $idpKey;
+        }
+
         /**
          * @see vendor/onelogin/php-saml/settings_example.php
          * @see vendor/onelogin/php-saml/advanced_settings_example.php
@@ -1141,7 +1151,7 @@ class SsoController extends AbstractActionController
                 // returned to the requester, in this case our SP.
                 'assertionConsumerService' => [
                     // URL Location where the <Response> from the IdP will be returned
-                    'url' => $baseUrlSso . '/acs',
+                    'url' => $baseUrlSso . '/acs' . $spPath,
                     // SAML protocol binding to be used when returning the <Response>
                     // message.  Onelogin Toolkit supports for this endpoint the
                     // HTTP-POST binding only
@@ -1171,7 +1181,7 @@ class SsoController extends AbstractActionController
                 // returned to the requester, in this case our SP.
                 'singleLogoutService' => [
                     // URL Location where the <Response> from the IdP will be returned
-                    'url' => $baseUrlSso . '/sls',
+                    'url' => $baseUrlSso . '/sls' . $spPath,
                     // SAML protocol binding to be used when returning the <Response>
                     // message.  Onelogin Toolkit supports for this endpoint the
                     // HTTP-Redirect binding only

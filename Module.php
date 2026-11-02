@@ -138,6 +138,7 @@ class Module extends AbstractModule
 
         $this->checkSecurity();
         $this->checkSecurityCompatibility();
+        $this->noticeSpecificUrls($view);
 
         $settings = $services->get('Omeka\Settings');
         $defaultSettings = $this->getModuleConfig('config');
@@ -336,6 +337,38 @@ class Module extends AbstractModule
     }
 
     /**
+     * List the specific urls of the sp to set in the idps that require them.
+     */
+    protected function noticeSpecificUrls(PhpRenderer $view): void
+    {
+        $services = $this->getServiceLocator();
+        $settings = $services->get('Omeka\Settings');
+        $idps = $settings->get('singlesignon_idps') ?: [];
+        $idpKeys = \SingleSignOn\Stdlib\IdpKey::map($idps);
+        // Same base url than the sp config.
+        $spHostName = $settings->get('singlesignon_sp_host_name');
+        $urlPlugin = $view->plugin('url');
+        $url = fn (string $action, string $idpKey): string => $spHostName
+            ? $spHostName . $urlPlugin('sso', ['action' => $action, 'idp' => $idpKey])
+            : $urlPlugin('sso', ['action' => $action, 'idp' => $idpKey], ['force_canonical' => true]);
+        $messenger = $services->get('ControllerPluginManager')->get('messenger');
+        foreach ($idps as $idp) {
+            $idpKey = $idpKeys[$idp['entity_id'] ?? ''] ?? '';
+            if (empty($idp['sp_urls_specific']) || $idpKey === '') {
+                continue;
+            }
+            $messenger->addNotice(new PsrMessage(
+                'Urls of the SP to set in the IdP "{idp}": assertion consumer service {acs} and single logout service {sls}.', // @translate
+                [
+                    'idp' => $idp['entity_name'] ?: $idp['entity_id'],
+                    'acs' => $url('acs', $idpKey),
+                    'sls' => $url('sls', $idpKey),
+                ]
+            ));
+        }
+    }
+
+    /**
      * Display the SSO login links on the login page.
      */
     public function handleViewLogin(Event $event): void
@@ -519,6 +552,7 @@ class Module extends AbstractModule
         $idp['metadata_update_mode'] = $updateAuto ? 'auto' : 'manual';
         $idp['metadata_use_federation_data'] = $useFederationData;
         $idp['metadata_keep_entity_id'] = $keepEntityId;
+        $idp['sp_urls_specific'] = !empty($idp['sp_urls_specific']);
         $idp['metadata_url'] = $entityUrl;
         $idp['entity_id'] = $entityId;
         $idp['entity_name'] ??= null;

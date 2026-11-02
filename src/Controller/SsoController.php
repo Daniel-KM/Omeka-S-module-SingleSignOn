@@ -273,6 +273,7 @@ class SsoController extends AbstractActionController
         }
 
         $idpName = $this->params()->fromRoute('idp')
+            ?: $this->idpEntityIdFromSamlMessage()
             ?: $this->idpNameFromRequest();
 
         $idp = $idpName
@@ -556,6 +557,7 @@ class SsoController extends AbstractActionController
             ?: $this->url()->fromRoute('top');
 
         $idpName = $this->params()->fromRoute('idp')
+            ?: $this->idpEntityIdFromSamlMessage()
             ?: $this->idpNameFromRequest();
 
         $idp = $idpName
@@ -885,6 +887,53 @@ class SsoController extends AbstractActionController
      *
      * @todo Find a way to set the idp name via the routing for the second request.
      */
+    /**
+     * Get the entity id of the idp from the issuer of the saml message.
+     *
+     * The issuer is not trusted: it is used only to select the idp, whose
+     * certificates are then used to check the signature of the message.
+     */
+    protected function idpEntityIdFromSamlMessage(): ?string
+    {
+        $request = $this->getRequest();
+        $message = $request->getPost('SAMLResponse')
+            ?: $request->getPost('SAMLRequest')
+            ?: $request->getQuery('SAMLResponse')
+            ?: $request->getQuery('SAMLRequest');
+        if (!$message || !is_string($message)) {
+            return null;
+        }
+
+        $xml = base64_decode($message, true);
+        if ($xml === false) {
+            return null;
+        }
+        // The binding http-redirect deflates the message.
+        if (substr(ltrim($xml), 0, 1) !== '<') {
+            $xml = @gzinflate($xml);
+            if ($xml === false) {
+                return null;
+            }
+        }
+
+        $dom = new \DOMDocument();
+        if (!@$dom->loadXML($xml, LIBXML_NONET) || $dom->doctype) {
+            return null;
+        }
+        $xpath = new \DOMXPath($dom);
+        $xpath->registerNamespace('samlp', 'urn:oasis:names:tc:SAML:2.0:protocol');
+        $xpath->registerNamespace('saml', 'urn:oasis:names:tc:SAML:2.0:assertion');
+        $issuer = $xpath->query('/samlp:*/saml:Issuer | /samlp:*/saml:Assertion/saml:Issuer')->item(0);
+        $issuer = $issuer ? trim($issuer->textContent) : '';
+        if ($issuer === '') {
+            return null;
+        }
+
+        $idps = $this->settings()->get('singlesignon_idps', []);
+        $idpEntityIds = array_column($idps, 'entity_id', 'entity_id');
+        return isset($idpEntityIds[$issuer]) ? $issuer : null;
+    }
+
     protected function idpNameFromRequest(): ?string
     {
         $origin = $this->getRequest()->getHeaders()->get('Origin');

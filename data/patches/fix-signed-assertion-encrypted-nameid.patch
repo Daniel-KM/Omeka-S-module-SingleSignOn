@@ -1,0 +1,62 @@
+--- a/src/Saml2/Response.php
++++ b/src/Saml2/Response.php
+@@ -55,6 +55,13 @@
+     public $decryptedDocument;
+ 
+     /**
++     * The decrypted SAML Response with the encrypted NameID kept, as signed.
++     *
++     * @var DOMDocument
++     */
++    public $decryptedDocumentToCheckSignature;
++
++    /**
+      * The response contains an encrypted assertion.
+      *
+      * @var bool
+@@ -117,6 +124,11 @@
+             $this->decryptedDocument = clone $this->document;
+             $this->encrypted = true;
+             $this->decryptedDocument = $this->decryptAssertion($this->decryptedDocument);
++            // The signature of the assertion covers the encrypted NameID, that
++            // is replaced by its decrypted value in the decrypted document.
++            $this->decryptedDocumentToCheckSignature = $this->encryptedNameId
++                ? $this->decryptAssertion(clone $this->document, false)
++                : $this->decryptedDocument;
+         }
+     }
+ 
+@@ -425,7 +437,7 @@
+                 }
+ 
+                 // If find a Signature on the Assertion (decrypted assertion if was encrypted)
+-                $documentToCheckAssertion = $this->encrypted ? $this->decryptedDocument : $this->document;
++                $documentToCheckAssertion = $this->encrypted ? $this->decryptedDocumentToCheckSignature : $this->document;
+                 if ($hasSignedAssertion && !Utils::validateSign($documentToCheckAssertion, $cert, $fingerprint, $fingerprintalg, Utils::ASSERTION_SIGNATURE_XPATH, $multiCerts)) {
+                     throw new ValidationError(
+                         "Signature validation failed. SAML Response rejected",
+@@ -1112,13 +1124,14 @@
+      * Decrypts the Assertion (DOMDocument)
+      *
+      * @param \DomNode $dom DomDocument
++     * @param bool $decryptNameId Replace the encrypted NameID by its value
+      *
+      * @return DOMDocument Decrypted Assertion
+      *
+      * @throws Exception
+      * @throws ValidationError
+      */
+-    protected function decryptAssertion(\DomNode $dom)
++    protected function decryptAssertion(\DomNode $dom, bool $decryptNameId = true)
+     {
+         $pem = $this->_settings->getSPkey();
+ 
+@@ -1173,7 +1186,7 @@
+         // check if the decrypted assertion contains an encryptedID
+         $encryptedID = $decrypted->getElementsByTagName('EncryptedID')->item(0);
+ 
+-        if ($encryptedID) {
++        if ($encryptedID && $decryptNameId) {
+             // decrypt the encryptedID
+             $this->encryptedNameId = true;
+             $encryptedData = $encryptedID->getElementsByTagName('EncryptedData')->item(0);

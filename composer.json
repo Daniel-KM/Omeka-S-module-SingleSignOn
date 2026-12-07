@@ -50,7 +50,8 @@
         "configurable": true,
         "patches": {
             "onelogin/php-saml": {
-                "Fix decryptNameId algorithm mismatch (issue #627)": "data/patches/fix-decrypt-nameid.patch"
+                "Fix decryptNameId algorithm mismatch (issue #627)": "data/patches/fix-decrypt-nameid.patch",
+                "Fix signature of an assertion with an encrypted NameID": "data/patches/fix-signed-assertion-encrypted-nameid.patch"
             }
         }
     },

@@ -1,6 +1,6 @@
 'use strict';
 
-$(document).ready(function() {
+$(function() {
 
     const hasChosenSelect = typeof $.fn.chosen === 'function';
 

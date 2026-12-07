@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-02 00:00+0000\n"
+"POT-Creation-Date: 2026-12-07 00:00+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -357,7 +357,7 @@ msgid "The federation url {url} does not return any metadata."
 msgstr ""
 
 #: src/Mvc/Controller/Plugin/SsoFederationMetadata.php:94
-#: src/Controller/SsoController.php:827
+#: src/Controller/SsoController.php:833
 msgid "The federation url {url} does not return valid xml metadata."
 msgstr ""
 
@@ -841,8 +841,8 @@ msgstr ""
 msgid "Single sign-on is disabled."
 msgstr ""
 
-#: src/Controller/SsoController.php:284 src/Controller/SsoController.php:568
-#: src/Controller/SsoController.php:793
+#: src/Controller/SsoController.php:284 src/Controller/SsoController.php:574
+#: src/Controller/SsoController.php:799
 msgid "No IdP with this name."
 msgstr ""
 
@@ -878,58 +878,58 @@ msgstr ""
 msgid "User \"{email}\" is inactive."
 msgstr ""
 
-#: src/Controller/SsoController.php:530
+#: src/Controller/SsoController.php:536
 msgid "Successfully logged in."
 msgstr ""
 
-#: src/Controller/SsoController.php:601
+#: src/Controller/SsoController.php:607
 msgid "Single logout service failed: {errors}. {error_last}"
 msgstr ""
 
-#: src/Controller/SsoController.php:609
+#: src/Controller/SsoController.php:615
 msgid "Single logout service failed: {errors}"
 msgstr ""
 
-#: src/Controller/SsoController.php:622
+#: src/Controller/SsoController.php:628
 msgid "Successfully logged out."
 msgstr ""
 
-#: src/Controller/SsoController.php:663
+#: src/Controller/SsoController.php:669
 msgid ""
 "The IdP \"{idp}\" encrypts the message with the obsolete algorithm RSA-1.5, "
 "refused by default since xmlseclibs 4.0. Ask the IdP to use RSA-OAEP."
 msgstr ""
 
-#: src/Controller/SsoController.php:805 src/Controller/SsoController.php:817
-#: src/Controller/SsoController.php:868
+#: src/Controller/SsoController.php:811 src/Controller/SsoController.php:823
+#: src/Controller/SsoController.php:874
 msgid "The IdP \"{idp}\" has no available metadata."
 msgstr ""
 
-#: src/Controller/SsoController.php:878
+#: src/Controller/SsoController.php:884
 msgid "The IdP \"{idp}\" has no valid xml metadata."
 msgstr ""
 
-#: src/Controller/SsoController.php:1019
+#: src/Controller/SsoController.php:1025
 msgid "SSO service has an error in configuration: {exception}"
 msgstr ""
 
-#: src/Controller/SsoController.php:1027
+#: src/Controller/SsoController.php:1033
 msgid "SSO service is not available. Ask admin to config it."
 msgstr ""
 
-#: src/Controller/SsoController.php:1031
+#: src/Controller/SsoController.php:1037
 msgid "SSO service is unavailable."
 msgstr ""
 
-#: src/Controller/SsoController.php:1036
+#: src/Controller/SsoController.php:1042
 msgid "SSO service is unavailable. Ask admin to config it."
 msgstr ""
 
-#: src/Controller/SsoController.php:1091
+#: src/Controller/SsoController.php:1097
 msgid "The certificate for the signature is incomplete."
 msgstr ""
 
-#: src/Controller/SsoController.php:1106
+#: src/Controller/SsoController.php:1112
 msgid "The certificate for the encryption is incomplete."
 msgstr ""
 

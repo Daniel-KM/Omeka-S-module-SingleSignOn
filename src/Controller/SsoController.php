@@ -502,12 +502,18 @@ class SsoController extends AbstractActionController
             }
         }
 
-        // Create a new session, avoiding the warning in case of error.
-        // Avoid warning: session_regenerate_id(): Session object destruction
-        // failed when session save handler has issues.
-        // See /vendor/laminas/laminas-session/src/SessionManager.php on line 337.
+        // Create a new session, then remove the old one. The browser returns
+        // from the idp without session cookie (SameSite), so the old session
+        // was never saved: the destruction by php fails with the database save
+        // handler of Omeka, and php then closes the session without saving the
+        // identity.
         $sessionManager = Container::getDefaultManager();
-        @$sessionManager->regenerateId();
+        $oldSessionId = session_id();
+        @$sessionManager->regenerateId(false);
+        $saveHandler = $sessionManager->getSaveHandler();
+        if ($saveHandler && $oldSessionId && $oldSessionId !== session_id()) {
+            $saveHandler->destroy($oldSessionId);
+        }
 
         $adapter = $this->authentication->getAdapter();
         $adapter->setIdentity($user->getEmail());
